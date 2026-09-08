@@ -1,0 +1,14 @@
+{
+  "name": "n-body-gravity-simulator",
+  "version": "1.0.0",
+  "description": "Interactive N-body gravitational simulator: pluggable numerical integrators (Euler / Velocity Verlet / RK4) with energy-conservation tests, a Node CLI and a browser renderer.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node scripts/run-demo.js"
+  },
+  "keywords": ["physics", "simulation", "gravity", "n-body", "numerical-methods", "velocity-verlet", "rk4"],
+  "license": "MIT"
+}
