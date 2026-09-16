@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N-Body Gravity Simulator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="title">
+      <span class="dot"></span>
+      <h1>N-Body Gravity Simulator</h1>
+    </div>
+    <p class="sub">Newtonian gravity, three integrators, live energy-conservation readout.</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <canvas id="sky" width="900" height="640"></canvas>
+      <div class="hud" id="hud">
+        <div><span class="k">t</span><span class="v" id="hud-time">0.00</span></div>
+        <div><span class="k">drift</span><span class="v" id="hud-drift">0.0e+0</span></div>
+        <div><span class="k">E</span><span class="v" id="hud-energy">0.00</span></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <label class="field">
+        <span>Scenario</span>
+        <select id="scenario">
+          <option value="circularOrbit">Circular orbit</option>
+          <option value="figureEight">Figure-eight (3-body)</option>
+          <option value="innerSolarSystem">Inner solar system</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Integrator</span>
+        <select id="integrator">
+          <option value="velocityVerlet">Velocity Verlet (symplectic)</option>
+          <option value="rk4">Runge-Kutta 4</option>
+          <option value="euler">Euler (baseline)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Timestep &Delta;t <b id="dt-val">0.0010</b></span>
+        <input id="dt" type="range" min="1" max="40" value="10" />
+      </label>
+
+      <label class="field">
+        <span>Speed <b id="speed-val">1&times;</b></span>
+        <input id="speed" type="range" min="1" max="12" value="1" />
+      </label>
+
+      <div class="buttons">
+        <button id="play" class="primary">Pause</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <div class="explain">
+        <h2>Energy drift</h2>
+        <p>The total energy E = K + U is conserved by real gravity. Watch how the
+        symplectic integrator keeps |dE/E| flat while Euler leaks energy.</p>
+        <canvas id="spark" width="300" height="70"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="bar small">
+    <span>Built with plain ES modules — the same <code>src/</code> runs in Node tests and here.</span>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
